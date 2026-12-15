@@ -1526,6 +1526,39 @@
         "https://builtinbengaluru.in/job/nexthire-business-development-manager-l1-l2/9644705"
       ],
       "notes": "The app link app.nexthireconsulting.com/home could not be viewed (JavaScript app). No 'yellow pages by country' feature was found. Several unrelated companies share the name. Read the terms before granting email access."
+    },
+    {
+      "id": "europass",
+      "name": "Europass",
+      "aliases": ["Europass EU"],
+      "tagline": "Official EU platform for CVs, skills portfolios, and European jobs",
+      "description": "Free European Union career platform to build standardized CVs and cover letters in 31 languages, store verified digital credentials, assess digital skills, and search jobs across Europe via EURES.",
+      "url": "https://europass.europa.eu/en",
+      "logo": null,
+      "category": "Job Boards",
+      "regions": ["EU", "Global"],
+      "focus": ["General"],
+      "audience": ["Freshers", "Mid-career", "Senior"],
+      "tags": ["Europe", "CV Builder", "EURES", "Career", "Multilingual"],
+      "pricing": "100% Free",
+      "seekerCost": "free",
+      "loginType": ["email-password"],
+      "badge": "Official EU",
+      "featured": false,
+      "features": [
+        "Free CV & cover letter builder in 31 languages",
+        "Europass Profile & digital credentials library",
+        "EURES European job & course search",
+        "Free digital skills self-assessment"
+      ],
+      "rating": null,
+      "status": "active",
+      "lastVerified": "2026-12-15",
+      "confidence": "high",
+      "sourceUrls": [
+        "https://europass.europa.eu/en"
+      ],
+      "notes": "Uses EU Login (email/password with two-factor authentication)."
     }
   ]
 }
