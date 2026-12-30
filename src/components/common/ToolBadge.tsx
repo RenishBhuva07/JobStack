@@ -93,6 +93,9 @@ function getBadgeIcon(badgeText: string, iconSize: number) {
   );
 }
 
+const EMOJI_SEQUENCE_REGEX =
+  /(?:\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*|\u200D|\uFE0F)/gu;
+
 export const ToolBadge: React.FC<ToolBadgeProps> = ({
   badge,
   className = "",
@@ -102,12 +105,7 @@ export const ToolBadge: React.FC<ToolBadgeProps> = ({
   if (!badge) return null;
 
   // Strip any accidental emojis if present in legacy strings
-  const cleanText = badge
-    .replace(
-      /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{2300}-\u{23FF}\u{2B50}\u{1F900}-\u{1F9FF}\u{200D}\u{FE0F}]/gu,
-      "",
-    )
-    .trim();
+  const cleanText = badge.replace(EMOJI_SEQUENCE_REGEX, "").trim();
 
   const iconSize = size === "md" ? 13 : 11;
 

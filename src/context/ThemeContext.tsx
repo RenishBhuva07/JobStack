@@ -1,21 +1,14 @@
 import React, {
-  createContext,
-  useContext,
   useState,
   useEffect,
   useCallback,
   useMemo,
 } from "react";
-
-export type Theme = "dark" | "light";
-
-interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+import {
+  ThemeContext,
+  type Theme,
+  type ThemeContextType,
+} from "./themeContextValue";
 
 const STORAGE_KEY = "jobstack_theme";
 
@@ -114,11 +107,3 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     </ThemeContext.Provider>
   );
 };
-
-export function useTheme(): ThemeContextType {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-  return context;
-}
