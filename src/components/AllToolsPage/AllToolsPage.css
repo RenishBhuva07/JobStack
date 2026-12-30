@@ -4,12 +4,13 @@
 
 .all-tools-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-bottom: 80px;
 }
 
 /* Compact Page Header */
 .all-tools-page__hero {
-  padding: 80px 0 18px;
+  padding: calc(80px + var(--safe-area-top)) 0 18px;
   background: radial-gradient(
     ellipse 70% 60% at 50% 0%,
     rgba(59, 130, 246, 0.09) 0%,
@@ -66,7 +67,7 @@
 /* Slim Single-Row Compact Sticky Toolbar */
 .all-tools-page__toolbar {
   position: sticky;
-  top: 64px;
+  top: var(--navbar-height);
   z-index: 100;
   background: var(--bg-toolbar-sticky);
   backdrop-filter: blur(24px) saturate(180%);
@@ -404,7 +405,7 @@
 }
 
 .all-tools-page__cat-section {
-  scroll-margin-top: 130px;
+  scroll-margin-top: calc(130px + var(--safe-area-top));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -595,17 +596,65 @@
   .all-tools-page__search-wrap {
     flex: 1 1 100%;
     width: 100%;
+    min-width: 0;
     max-width: 100%;
   }
   .all-tools-page__category-nav {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
+    width: 100%;
     min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .all-tools-page__search-input {
+    font-size: 16px;
+    padding: 8px 44px 8px 36px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .all-tools-page__search-kbd {
+    display: none;
+  }
+  .all-tools-page__search-input {
+    font-size: 16px;
+    padding: 9px 44px 9px 36px;
+  }
+  .all-tools-page__search-clear {
+    right: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .all-tools-page__cat-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .all-tools-page__toggle-btn {
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+  .all-tools-page__chevron-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .all-tools-page__cat-filter-btn,
+  .all-tools-page__reset-btn {
+    min-height: 44px;
+  }
+  .all-tools-page__cat-tab:hover,
+  .all-tools-page__chevron-btn:hover,
+  .all-tools-page__cat-filter-btn:hover {
+    transform: none;
+  }
+  .all-tools-page__cat-tab:active {
+    transform: scale(0.97);
   }
 }
 
 @media (max-width: 640px) {
   .all-tools-page__hero {
-    padding: 70px 0 12px;
+    padding: calc(74px + var(--safe-area-top)) 0 14px;
   }
   .all-tools-page__title-row {
     flex-direction: column;
@@ -616,6 +665,11 @@
     width: 100%;
     justify-content: space-between;
     gap: 12px;
+  }
+  .all-tools-page__stats-subtitle {
+    white-space: normal;
+    font-size: 14.5px;
+    line-height: 1.4;
   }
   .all-tools-page__cat-header {
     flex-direction: column;

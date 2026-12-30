@@ -83,3 +83,22 @@
   color: var(--accent-blue);
   border: 1px solid var(--border-subtle);
 }
+
+@media (hover: none) and (pointer: coarse) {
+  .theme-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .theme-toggle-btn:hover {
+    transform: none;
+  }
+
+  .theme-toggle-btn:hover .theme-toggle-icon {
+    transform: none;
+  }
+
+  .theme-toggle-btn:active {
+    transform: scale(0.96);
+  }
+}

@@ -3,11 +3,15 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 64px;
+  height: var(--navbar-height);
+  padding-top: var(--safe-area-top);
   z-index: 1000;
   display: flex;
   align-items: center;
-  transition: all var(--transition-med);
+  transition:
+    background-color var(--transition-med),
+    border-color var(--transition-med),
+    box-shadow var(--transition-med);
   border-bottom: 1px solid transparent;
 }
 
@@ -173,8 +177,12 @@
 .navbar__hamburger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
   margin-left: auto;
   border-radius: 8px;
   transition: background var(--transition-fast);
@@ -205,18 +213,32 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile Menu */
+/* Mobile Menu Backdrop & Drawer */
+.navbar__mobile-backdrop {
+  position: fixed;
+  inset: var(--navbar-height) 0 0 0;
+  background: rgba(5, 8, 15, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 999;
+}
+
 .navbar__mobile-menu {
   position: absolute;
-  top: 64px;
+  top: var(--navbar-height);
   left: 0;
   right: 0;
+  z-index: 1001;
+  max-height: calc(100vh - var(--navbar-height));
+  max-height: calc(100dvh - var(--navbar-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-header-scrolled);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   display: flex;
   flex-direction: column;
-  padding: 12px 24px 16px;
+  padding: 12px max(24px, var(--safe-area-right)) calc(16px + var(--safe-area-bottom)) max(24px, var(--safe-area-left));
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
@@ -225,7 +247,10 @@
 
 .navbar__mobile-menu a,
 .navbar__mobile-menu button {
-  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
   color: var(--text-secondary);
   font-size: 15px;
   font-weight: 500;

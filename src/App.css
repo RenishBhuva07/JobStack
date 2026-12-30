@@ -4,6 +4,7 @@
 
 .app {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -149,7 +150,7 @@
 
 .home-categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -362,5 +363,37 @@
   .about-card__btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .home-more-cta-banner {
+    padding: 24px 20px;
+  }
+
+  .home-explore-pill-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .home-view-all-btn,
+  .home-explore-pill-btn,
+  .about-card__btn,
+  .home-category-card {
+    min-height: 44px;
+  }
+
+  .home-view-all-btn:hover,
+  .home-explore-pill-btn:hover,
+  .home-category-card:hover,
+  .about-card__btn:hover {
+    transform: none;
+  }
+
+  .home-view-all-btn:active,
+  .home-explore-pill-btn:active,
+  .home-category-card:active,
+  .about-card__btn:active {
+    transform: scale(0.98);
   }
 }

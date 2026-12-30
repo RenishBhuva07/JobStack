@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, var(--safe-area-top)) max(20px, var(--safe-area-right)) max(20px, var(--safe-area-bottom)) max(20px, var(--safe-area-left));
   animation: modalFadeIn 0.25s ease-out;
 }
 
@@ -21,6 +21,7 @@
   width: 100%;
   max-width: 680px;
   max-height: 90vh;
+  max-height: min(90dvh, calc(100dvh - var(--safe-area-top) - var(--safe-area-bottom) - 24px));
   background: var(--bg-modal-container);
   border: 1px solid var(--border-card);
   border-radius: 20px;
@@ -167,7 +168,7 @@
 /* Meta Row */
 .tool-modal-meta-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   gap: 12px;
   background: var(--bg-chip);
   border: 1px solid var(--border-subtle);
@@ -248,12 +249,13 @@
   font-size: 14.5px;
   line-height: 1.7;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 /* Features */
 .tool-modal-features-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -364,9 +366,44 @@
   }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .tool-modal-keyboard-hint {
+    display: none;
+  }
+
+  .tool-modal-close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tool-modal-nav-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .tool-modal-visit-btn {
+    min-height: 44px;
+  }
+
+  .tool-modal-nav-btn:hover,
+  .tool-modal-visit-btn:hover {
+    transform: none;
+  }
+
+  .tool-modal-nav-btn:active,
+  .tool-modal-visit-btn:active,
+  .tool-modal-close-btn:active {
+    transform: scale(0.97);
+  }
+}
+
 @media (max-width: 640px) {
+  .tool-modal-overlay {
+    padding: max(12px, var(--safe-area-top)) max(12px, var(--safe-area-right)) max(12px, var(--safe-area-bottom)) max(12px, var(--safe-area-left));
+  }
   .tool-modal-container {
     max-height: 95vh;
+    max-height: min(95dvh, calc(100dvh - var(--safe-area-top) - var(--safe-area-bottom) - 24px));
   }
   .tool-modal-header,
   .tool-modal-body,

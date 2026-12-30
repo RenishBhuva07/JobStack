@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight } from "lucide-react";
 import { JobStackLogo } from "../common/JobStackLogo";
 import { ThemeToggle } from "../common/ThemeToggle";
@@ -12,12 +12,47 @@ interface NavbarProps {
 export default function Navbar({ currentView, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const closeMenuAndRestoreFocus = useCallback(() => {
+    setMenuOpen(false);
+    hamburgerRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMenuAndRestoreFocus();
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow === "hidden" ? "" : previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen, closeMenuAndRestoreFocus]);
 
   const handleNavClick = (view: "home" | "tools" | "submit", hash?: string) => {
     setMenuOpen(false);
@@ -86,11 +121,13 @@ export default function Navbar({ currentView, onNavigate }: NavbarProps) {
 
         {/* Hamburger */}
         <button
+          ref={hamburgerRef}
           className={`navbar__hamburger ${menuOpen ? "open" : ""}`}
           id="nav-hamburger"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <span />
           <span />
@@ -98,28 +135,40 @@ export default function Navbar({ currentView, onNavigate }: NavbarProps) {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Backdrop & Drawer */}
       {menuOpen && (
-        <div className="navbar__mobile-menu" id="mobile-menu">
-          <button
-            className={currentView === "home" ? "active" : ""}
-            onClick={() => handleNavClick("home")}
-            aria-current={currentView === "home" ? "page" : undefined}
+        <>
+          <div
+            className="navbar__mobile-backdrop"
+            aria-hidden="true"
+            onClick={closeMenuAndRestoreFocus}
+          />
+          <div
+            className="navbar__mobile-menu"
+            id="mobile-menu"
+            role="region"
+            aria-label="Mobile navigation"
           >
-            Home
-          </button>
-          <button
-            className={currentView === "tools" ? "active" : ""}
-            onClick={() => handleNavClick("tools")}
-            aria-current={currentView === "tools" ? "page" : undefined}
-          >
-            Job Tools
-          </button>
-          <button onClick={() => handleNavClick("home", "about")}>About</button>
-          <div className="navbar__mobile-theme">
-            <ThemeToggle showLabel id="mobile-nav-theme-toggle" />
+            <button
+              className={currentView === "home" ? "active" : ""}
+              onClick={() => handleNavClick("home")}
+              aria-current={currentView === "home" ? "page" : undefined}
+            >
+              Home
+            </button>
+            <button
+              className={currentView === "tools" ? "active" : ""}
+              onClick={() => handleNavClick("tools")}
+              aria-current={currentView === "tools" ? "page" : undefined}
+            >
+              Job Tools
+            </button>
+            <button onClick={() => handleNavClick("home", "about")}>About</button>
+            <div className="navbar__mobile-theme">
+              <ThemeToggle showLabel id="mobile-nav-theme-toggle" />
+            </div>
           </div>
-        </div>
+        </>
       )}
     </nav>
   );

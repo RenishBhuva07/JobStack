@@ -147,4 +147,25 @@
     top: 58px;
     padding: 14px 0;
   }
+
+  .filterbar__search {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .filterbar__search {
+    font-size: 16px;
+  }
+
+  .filterbar__clear {
+    right: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .filterbar__cat-btn {
+    min-height: 44px;
+  }
 }

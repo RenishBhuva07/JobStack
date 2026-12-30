@@ -1,12 +1,13 @@
 .hero {
   position: relative;
   min-height: calc(100vh - 65px);
+  min-height: calc(100svh - var(--navbar-height));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 80px 0 50px;
+  padding: calc(80px + var(--safe-area-top)) 0 50px;
   background: var(--gradient-hero);
 }
 
@@ -286,7 +287,7 @@
 /* Responsive */
 @media (max-width: 768px) {
   .hero {
-    padding: 90px 0 50px;
+    padding: calc(90px + var(--safe-area-top)) 0 50px;
     min-height: auto;
   }
 
@@ -322,8 +323,27 @@
 }
 
 @media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(36px, 10.5vw, 50px);
+  }
+
   .hero__btn {
     padding: 11px 20px;
     font-size: 14px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hero__btn {
+    min-height: 44px;
+  }
+
+  .hero__btn--primary:hover,
+  .hero__btn--secondary:hover {
+    transform: none;
+  }
+
+  .hero__btn:active {
+    transform: scale(0.98);
   }
 }

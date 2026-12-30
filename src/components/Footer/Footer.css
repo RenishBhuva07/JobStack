@@ -344,7 +344,7 @@
 
 .footer__bottom {
   border-top: 1px solid var(--border-subtle);
-  padding: 22px 0;
+  padding: 22px 0 calc(22px + var(--safe-area-bottom));
   background: rgba(0, 0, 0, 0.1);
 }
 
@@ -473,5 +473,33 @@
   .footer__bottom-right {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .footer__social-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer__back-to-top-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .footer__link {
+    min-height: 36px;
+  }
+
+  .footer__social-btn:hover,
+  .footer__back-to-top-btn:hover,
+  .footer__link:hover,
+  .footer__submit-card-btn:hover {
+    transform: none;
+  }
+
+  .footer__social-btn:active,
+  .footer__back-to-top-btn:active {
+    transform: scale(0.96);
   }
 }

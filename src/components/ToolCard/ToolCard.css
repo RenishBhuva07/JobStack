@@ -1,5 +1,6 @@
 .tool-card {
   position: relative;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--card-radius);
@@ -164,6 +165,7 @@
   color: var(--text-primary);
   letter-spacing: -0.3px;
   line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .tool-card__tagline {
@@ -258,7 +260,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 10px 8px;
 }
 
 .tool-card__pricing {
@@ -329,4 +332,29 @@
   color: #fff;
   box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
   transform: translateY(-1px);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tool-card:hover {
+    transform: none;
+  }
+
+  .tool-card:active {
+    transform: scale(0.99);
+  }
+
+  .tool-card__explore-btn,
+  .tool-card__visit-btn {
+    min-height: 44px;
+    padding: 9px 15px;
+  }
+
+  .tool-card__visit-btn:hover {
+    transform: none;
+  }
+
+  .tool-card__explore-btn:active,
+  .tool-card__visit-btn:active {
+    transform: scale(0.97);
+  }
 }

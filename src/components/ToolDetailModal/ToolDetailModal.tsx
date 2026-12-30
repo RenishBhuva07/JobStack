@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useRef } from "react";
 import { Star, ArrowLeft, ArrowRight } from "lucide-react";
 import type { Tool } from "../../types";
 import { BrandIcon } from "../ToolCard/BrandLogos";
@@ -21,6 +21,8 @@ export const ToolDetailModal: React.FC<ToolDetailModalProps> = ({
 }) => {
   const isOpen = Boolean(tool);
   const total = toolsList.length;
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const handlePrev = useCallback(() => {
     if (!tool || total === 0) return;
@@ -44,16 +46,19 @@ export const ToolDetailModal: React.FC<ToolDetailModalProps> = ({
     }
   }, [tool, total, toolsList, onSelectTool]);
 
-  // Lock background scrolling while modal is open, and restore when closed/unmounted
+  // Lock background scrolling while modal is open, and restore focus/scroll when closed
   useEffect(() => {
     if (!isOpen) return;
 
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
 
     return () => {
       document.body.style.overflow =
         previousOverflow === "hidden" ? "" : previousOverflow;
+      previousFocusRef.current?.focus?.();
     };
   }, [isOpen]);
 
@@ -151,6 +156,7 @@ export const ToolDetailModal: React.FC<ToolDetailModalProps> = ({
           </div>
 
           <button
+            ref={closeBtnRef}
             className="tool-modal-close-btn"
             onClick={onClose}
             aria-label="Close dialog"

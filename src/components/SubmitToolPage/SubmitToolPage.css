@@ -4,12 +4,13 @@
 
 .submit-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-bottom: 80px;
 }
 
 /* Compact Page Header (Strictly matching AllToolsPage architecture) */
 .submit-page__hero {
-  padding: 80px 0 18px;
+  padding: calc(80px + var(--safe-area-top)) 0 18px;
   background: radial-gradient(
     ellipse 70% 60% at 50% 0%,
     rgba(59, 130, 246, 0.09) 0%,
@@ -67,6 +68,7 @@
 
 /* Form Container */
 .submit-form-card {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: 20px;
@@ -326,8 +328,9 @@
 
 /* Preview Sticky Sidebar */
 .submit-page__preview-wrap {
+  min-width: 0;
   position: sticky;
-  top: 90px;
+  top: calc(90px + var(--safe-area-top));
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -462,18 +465,23 @@
 
 .submit-success__summary-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   font-size: 13px;
 }
 
 .submit-success__summary-row span:first-child {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .submit-success__summary-row span:last-child {
   font-weight: 600;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .submit-success__actions {
@@ -537,6 +545,81 @@
 
   .submit-form__grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .submit-form__input,
+  .submit-form__textarea,
+  .submit-form__select,
+  .submit-form__feature-input {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .submit-form__input,
+  .submit-form__textarea,
+  .submit-form__select,
+  .submit-form__feature-input {
+    font-size: 16px;
+  }
+
+  .submit-form__cat-pill {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .submit-form__feature-remove-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .submit-form__feature-add-btn,
+  .submit-form__submit-btn,
+  .submit-success__btn--primary,
+  .submit-success__btn--secondary {
+    min-height: 44px;
+  }
+
+  .submit-form__submit-btn:hover,
+  .submit-success__btn--primary:hover {
+    transform: none;
+  }
+
+  .submit-form__submit-btn:active,
+  .submit-success__btn--primary:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .submit-page__hero {
+    padding: calc(74px + var(--safe-area-top)) 0 14px;
+  }
+
+  .submit-page__stats-subtitle {
+    white-space: normal;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .submit-form-card {
+    padding: 24px 18px;
+    gap: 20px;
+  }
+
+  .submit-form__submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .submit-success-card {
+    padding: 32px 20px;
+  }
+
+  .submit-success__title {
+    font-size: 22px;
   }
 }
 
