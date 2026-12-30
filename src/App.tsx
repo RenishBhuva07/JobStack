@@ -8,6 +8,14 @@ import AllToolsPage from "./components/AllToolsPage/AllToolsPage";
 import SubmitToolPage from "./components/SubmitToolPage/SubmitToolPage";
 import { ToolDetailModal } from "./components/ToolDetailModal/ToolDetailModal";
 import { CategoryIcon } from "./components/common/CategoryIcon";
+import { PWAInstallGuide } from "./components/PWAInstallGuide/PWAInstallGuide";
+import { PWAUpdateToast } from "./components/PWAUpdateToast/PWAUpdateToast";
+import { usePWAInstall } from "./pwa/usePWAInstall";
+import {
+  applyServiceWorkerUpdate,
+  subscribeServiceWorkerUpdates,
+  type ServiceWorkerState,
+} from "./pwa/registerSW";
 import toolsData from "./data/new_tools.json";
 import type { ToolsData, Tool } from "./types";
 import "./App.css";
@@ -45,6 +53,67 @@ function getRouteUrl(view: View, category = "All"): string {
 function App() {
   const [{ view, category }, setRoute] = useState(parseLocation);
   const [activeModalTool, setActiveModalTool] = useState<Tool | null>(null);
+  const [iosGuideOpen, setIosGuideOpen] = useState(false);
+  const [isSubmitFormDirty, setIsSubmitFormDirty] = useState(false);
+  const [swState, setSwState] = useState<ServiceWorkerState>({
+    registration: null,
+    waitingWorker: null,
+    waitingVersion: null,
+    isUpdating: false,
+    updateError: null,
+    error: null,
+  });
+  const [dismissedVersion, setDismissedVersion] = useState<string | null>(() => {
+    try {
+      return sessionStorage.getItem("jobstack_dismissed_sw_version");
+    } catch {
+      return null;
+    }
+  });
+
+  const {
+    canInstall,
+    canInstallNative,
+    canShowIOSGuide,
+    isStandalone,
+    isInstalling,
+    promptNativeInstall,
+  } = usePWAInstall();
+
+  useEffect(() => {
+    return subscribeServiceWorkerUpdates(setSwState);
+  }, []);
+
+  const handleInstallClick = useCallback(() => {
+    if (canInstallNative) {
+      void promptNativeInstall();
+    } else if (canShowIOSGuide) {
+      setIosGuideOpen(true);
+    }
+  }, [canInstallNative, canShowIOSGuide, promptNativeInstall]);
+
+  const waitingId = swState.waitingVersion || (swState.waitingWorker ? "waiting" : null);
+  const showUpdateToast =
+    Boolean(swState.waitingWorker) &&
+    waitingId !== null &&
+    dismissedVersion !== waitingId;
+
+  const handleUpdateNow = useCallback(async () => {
+    const activated = await applyServiceWorkerUpdate();
+    if (activated) {
+      window.location.reload();
+    }
+  }, []);
+
+  const handleLater = useCallback(() => {
+    if (!waitingId) return;
+    setDismissedVersion(waitingId);
+    try {
+      sessionStorage.setItem("jobstack_dismissed_sw_version", waitingId);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [waitingId]);
 
   const handleCloseModal = useCallback(() => {
     setActiveModalTool(null);
@@ -83,7 +152,13 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar currentView={view} onNavigate={navigateTo} />
+      <Navbar
+        currentView={view}
+        onNavigate={navigateTo}
+        showInstallAction={canInstall && !isStandalone}
+        isInstalling={isInstalling}
+        onInstallClick={handleInstallClick}
+      />
 
       <main id="main-content">
         {view === "home" ? (
@@ -292,6 +367,7 @@ function App() {
           <SubmitToolPage
             categories={data.categories}
             onNavigateToTools={() => navigateTo("tools")}
+            onDirtyChange={setIsSubmitFormDirty}
           />
         )}
       </main>
@@ -307,6 +383,22 @@ function App() {
           onSelectTool={setActiveModalTool}
         />
       )}
+
+      {/* iOS Safari Manual Installation Bottom Sheet */}
+      <PWAInstallGuide
+        isOpen={iosGuideOpen}
+        onClose={() => setIosGuideOpen(false)}
+      />
+
+      {/* Non-blocking Application Update Toast */}
+      <PWAUpdateToast
+        visible={showUpdateToast}
+        isUpdating={swState.isUpdating}
+        updateError={swState.updateError}
+        hasUnsavedChanges={view === "submit" && isSubmitFormDirty}
+        onUpdateNow={handleUpdateNow}
+        onLater={handleLater}
+      />
     </div>
   );
 }

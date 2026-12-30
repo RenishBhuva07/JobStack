@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { JobStackLogo } from "../common/JobStackLogo";
 import { ThemeToggle } from "../common/ThemeToggle";
 import "./Navbar.css";
@@ -7,9 +7,18 @@ import "./Navbar.css";
 interface NavbarProps {
   currentView: "home" | "tools" | "submit";
   onNavigate: (view: "home" | "tools" | "submit", category?: string) => void;
+  showInstallAction?: boolean;
+  isInstalling?: boolean;
+  onInstallClick?: () => void;
 }
 
-export default function Navbar({ currentView, onNavigate }: NavbarProps) {
+export default function Navbar({
+  currentView,
+  onNavigate,
+  showInstallAction = false,
+  isInstalling = false,
+  onInstallClick,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
@@ -108,6 +117,19 @@ export default function Navbar({ currentView, onNavigate }: NavbarProps) {
         </ul>
 
         <div className="navbar__actions">
+          {showInstallAction && onInstallClick && (
+            <button
+              type="button"
+              className="navbar__install-btn"
+              id="nav-install-btn"
+              onClick={onInstallClick}
+              disabled={isInstalling}
+              aria-label="Install JobStack app"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>Install App</span>
+            </button>
+          )}
           <ThemeToggle id="nav-theme-toggle" />
           <button
             className="navbar__cta"
@@ -164,6 +186,21 @@ export default function Navbar({ currentView, onNavigate }: NavbarProps) {
               Job Tools
             </button>
             <button onClick={() => handleNavClick("home", "about")}>About</button>
+            {showInstallAction && onInstallClick && (
+              <button
+                type="button"
+                className="navbar__mobile-install"
+                id="mobile-nav-install-btn"
+                disabled={isInstalling}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onInstallClick();
+                }}
+              >
+                <Download size={16} aria-hidden="true" />
+                <span>Install App</span>
+              </button>
+            )}
             <div className="navbar__mobile-theme">
               <ThemeToggle showLabel id="mobile-nav-theme-toggle" />
             </div>

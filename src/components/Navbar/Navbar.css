@@ -134,6 +134,45 @@
   align-items: center;
   gap: 10px;
   margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.navbar__install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  background: var(--bg-chip);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.navbar__install-btn:hover {
+  background: var(--bg-chip-hover);
+  border-color: var(--border-hover);
+}
+
+.navbar__install-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--accent-blue-glow),
+    0 0 0 4px var(--accent-blue);
+}
+
+.navbar__install-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* Explore Tools CTA - Dimensionally unified with ThemeToggle (38px x 38px) */
@@ -284,7 +323,24 @@
   padding: 12px 0 4px;
 }
 
+.navbar__mobile-install {
+  gap: 10px;
+  color: var(--text-primary) !important;
+}
+
 /* Responsive */
+@media (max-width: 960px) {
+  .navbar__inner {
+    gap: 16px;
+  }
+  .navbar__links {
+    gap: 4px;
+  }
+  .navbar__link {
+    padding: 8px 10px;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar__links,
   .navbar__actions {

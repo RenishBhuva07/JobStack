@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Globe,
   Tag,
@@ -19,11 +19,13 @@ import "./SubmitToolPage.css";
 interface SubmitToolPageProps {
   categories: string[];
   onNavigateToTools: () => void;
+  onDirtyChange?: (isDirty: boolean) => void;
 }
 
 export const SubmitToolPage: React.FC<SubmitToolPageProps> = ({
   categories,
   onNavigateToTools,
+  onDirtyChange,
 }) => {
   // Form State
   const [name, setName] = useState("");
@@ -44,6 +46,34 @@ export const SubmitToolPage: React.FC<SubmitToolPageProps> = ({
     "idle",
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const isDirty =
+      status !== "success" &&
+      (name.trim() !== "" ||
+        url.trim() !== "" ||
+        tagline.trim() !== "" ||
+        description.trim() !== "" ||
+        submitterEmail.trim() !== "" ||
+        category !== "Job Boards" ||
+        pricing !== "100% Free" ||
+        tagsInput !== "Remote, Tech, Careers");
+    onDirtyChange?.(isDirty);
+    return () => {
+      onDirtyChange?.(false);
+    };
+  }, [
+    status,
+    name,
+    url,
+    tagline,
+    description,
+    submitterEmail,
+    category,
+    pricing,
+    tagsInput,
+    onDirtyChange,
+  ]);
 
   // Filter out 'All' for submission category choices
   const availableCategories = useMemo(
